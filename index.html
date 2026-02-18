@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAME — Visual Storytelling Studio</title>
+<meta name="description" content="FRAME is a family-run visual storytelling studio. Weddings, brand films, commercial production, events and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --w-bg: #171210;
+  --w-accent: #c9a86c;
+  --w-light: #f5ede0;
+  --c-bg: #090b0f;
+  --c-accent: #4a9eff;
+  --c-light: #e4edf8;
+  --ease: cubic-bezier(0.76, 0, 0.24, 1);
+}
+html, body { height: 100%; overflow: hidden; font-family: 'DM Sans', sans-serif; cursor: none; }
+
+/* CURSOR */
+#cur { position: fixed; z-index: 9999; pointer-events: none; mix-blend-mode: difference; }
+#cur-b {
+  width: 10px; height: 10px; background: #fff; border-radius: 50%;
+  position: absolute; transform: translate(-50%,-50%);
+  transition: width .3s var(--ease), height .3s var(--ease);
+}
+body.hov #cur-b { width: 56px; height: 56px; }
+
+/* LOGO */
+#logo {
+  position: fixed; top: 2rem; left: 50%; transform: translateX(-50%);
+  z-index: 200; font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; letter-spacing: 0.22em; color: rgba(255,255,255,0.85);
+  pointer-events: none;
+  opacity: 0; animation: fD .8s var(--ease) .3s forwards;
+}
+#logo span { color: rgba(255,255,255,0.3); }
+
+/* DIVIDER */
+#div {
+  position: fixed; top: 0; left: 50%; width: 1px; height: 100%;
+  background: rgba(255,255,255,0.1); z-index: 50;
+  transform-origin: top; animation: sY .9s var(--ease) .1s both;
+}
+@keyframes sY { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+
+/* CENTER BADGE */
+#badge {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 60; width: 68px; height: 68px;
+  background: rgba(15,13,11,0.88); border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(12px); pointer-events: none;
+  opacity: 0; animation: fI .6s var(--ease) 1.4s forwards;
+  transition: opacity .4s;
+}
+#badge.hide { opacity: 0 !important; }
+#badge span {
+  font-size: 0.5rem; letter-spacing: 0.18em; color: rgba(255,255,255,0.35);
+  text-transform: uppercase; font-weight: 600; text-align: center; line-height: 1.5;
+}
+
+/* PANELS */
+#wrap { display: flex; width: 100%; height: 100%; position: fixed; inset: 0; }
+.panel { flex: 1; position: relative; overflow: hidden; transition: flex .85s var(--ease); cursor: none; }
+#wrap:has(#pw:hover) #pw { flex: 1.65; }
+#wrap:has(#pw:hover) #pc { flex: 0.35; }
+#wrap:has(#pc:hover) #pc { flex: 1.65; }
+#wrap:has(#pc:hover) #pw { flex: 0.35; }
+
+/* WEDDING PANEL */
+#pw { background: var(--w-bg); }
+.w-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 65%, rgba(201,168,108,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 75% 15%, rgba(201,168,108,0.07) 0%, transparent 50%);
+}
+.w-rings {
+  position: absolute; top: 12%; left: -60px;
+  width: 350px; height: 350px; pointer-events: none;
+}
+.w-rings::before, .w-rings::after {
+  content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(201,168,108,0.13);
+}
+.w-rings::before { inset: 0; }
+.w-rings::after { inset: 30px; border-color: rgba(201,168,108,0.07); }
+.w-ghost {
+  position: absolute; top: 18%; left: 0; right: 0; text-align: center;
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 9rem; font-weight: 300; color: rgba(201,168,108,0.05);
+  pointer-events: none; white-space: nowrap; line-height: 1;
+}
+
+/* COMMERCIAL PANEL */
+#pc { background: var(--c-bg); }
+.c-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 75% 40%, rgba(74,158,255,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(74,158,255,0.05) 0%, transparent 50%);
+}
+.c-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(74,158,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,158,255,0.04) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 10%, transparent 70%);
+}
+.c-corner {
+  position: absolute; top: 2rem; right: 2rem;
+  width: 70px; height: 70px;
+  border-top: 1px solid rgba(74,158,255,0.22);
+  border-left: 1px solid rgba(74,158,255,0.22);
+  pointer-events: none;
+}
+.c-ghost {
+  position: absolute; top: 10%; right: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13rem; color: rgba(74,158,255,0.04);
+  pointer-events: none; line-height: 1; letter-spacing: -0.03em;
+}
+
+/* GRAIN */
+.panel::after {
+  content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* PANEL CONTENT */
+.pcontent {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem;
+}
+#pw .pcontent { align-items: flex-start; padding-right: 12%; }
+#pc .pcontent { align-items: flex-end; padding-left: 12%; text-align: right; }
+
+.p-tag {
+  font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 1rem;
+  opacity: 0; animation: fU .8s var(--ease) 1s forwards;
+}
+#pw .p-tag { color: var(--w-accent); }
+#pc .p-tag { color: var(--c-accent); }
+
+.p-title {
+  line-height: 0.92; margin-bottom: 1.25rem;
+  opacity: 0; animation: fU .8s var(--ease) 1.1s forwards;
+}
+#pw .p-title {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(3.5rem, 6.5vw, 7.5rem); font-weight: 300;
+  color: var(--w-light);
+}
+#pc .p-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 6.5vw, 8rem); letter-spacing: 0.02em;
+  color: var(--c-light);
+}
+
+.p-desc {
+  font-size: 0.88rem; line-height: 1.75; font-weight: 300;
+  max-width: 280px; margin-bottom: 2.25rem;
+  opacity: 0; animation: fU .8s var(--ease) 1.2s forwards;
+}
+#pw .p-desc { color: rgba(245,237,224,0.5); }
+#pc .p-desc { color: rgba(228,237,248,0.45); }
+
+.p-cta {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  text-decoration: none; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 0.9rem 1.9rem; border: 1px solid;
+  transition: all .35s var(--ease); cursor: none;
+  opacity: 0; animation: fU .8s var(--ease) 1.3s forwards;
+}
+#pw .p-cta {
+  color: var(--w-light); border-color: rgba(201,168,108,0.35);
+  background: rgba(201,168,108,0.06);
+}
+#pw .p-cta:hover { background: var(--w-accent); color: #100d09; border-color: var(--w-accent); gap: 1.1rem; }
+#pc .p-cta {
+  color: var(--c-light); border-color: rgba(74,158,255,0.28);
+  background: rgba(74,158,255,0.05);
+}
+#pc .p-cta:hover { background: var(--c-accent); color: #fff; border-color: var(--c-accent); gap: 1.1rem; }
+
+/* Arrow SVG inside CTA */
+.arr { flex-shrink: 0; transition: transform .3s var(--ease); }
+.p-cta:hover .arr { transform: translateX(4px); }
+
+/* KEYFRAMES */
+@keyframes fU { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fD { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fI { from{opacity:0} to{opacity:1} }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  html, body { overflow: auto; }
+  #wrap { flex-direction: column; position: relative; height: auto; min-height: 100dvh; }
+  .panel { flex: none !important; height: 50dvh; }
+  #div { top: 50%; left: 0; width: 100%; height: 1px; transform-origin: left; }
+  #badge, #logo { font-size: 1.1rem; }
+  #pw .pcontent, #pc .pcontent { padding: 2rem; padding-right: 2rem; align-items: flex-start; text-align: left; }
+  .p-title { font-size: 3rem !important; }
+  .w-ghost, .c-ghost, .w-rings { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"><div id="cur-b"></div></div>
+<div id="logo">FRAME<span>.</span></div>
+<div id="div"></div>
+<div id="badge"><span>Choose<br>Your<br>Story</span></div>
+
+<div id="wrap">
+
+  <!-- ═══ WEDDING PANEL ═══ -->
+  <div class="panel" id="pw">
+    <div class="w-glow"></div>
+    <div class="w-rings"></div>
+    <div class="w-ghost">Forever</div>
+    <div class="pcontent">
+      <div class="p-tag">Weddings &amp; Elopements</div>
+      <h2 class="p-title">Your Day,<br><em>Preserved</em></h2>
+      <p class="p-desc">Cinematic wedding films that capture the moments you'll want to relive forever. Every glance, every laugh, every unrepeatable second — felt again and again.</p>
+      <a href="wedding.html" class="p-cta">
+        Begin Here
+        <svg class="arr" width="14" height="10" viewBox="0 0 14 10" fill="none">
+          <path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ COMMERCIAL PANEL ═══ -->
+  <div class="panel" id="pc">
+    <div class="c-glow"></div>
+    <div class="c-grid"></div>
+    <div class="c-corner"></div>
+    <div class="c-ghost">02</div>
+    <div class="pcontent">
+      <div class="p-tag">Commercial &amp; Brand</div>
+      <h2 class="p-title">Everything<br>Else</h2>
+      <p class="p-desc">Commercials, brand films, events, social content, aerial work. Built to perform. Impossible to ignore. Delivered on time, every time.</p>
+      <a href="studio.html" class="p-cta">
+        Explore Work
+        <svg class="arr" width="14" height="10" viewBox="0 0 14 10" fill="none">
+          <path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Cursor
+const cb = document.getElementById('cur-b'), ce = document.getElementById('cur');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function anim(){ cx+=(mx-cx)*.16; cy+=(my-cy)*.16; ce.style.left=cx+'px'; ce.style.top=cy+'px'; requestAnimationFrame(anim); })();
+document.querySelectorAll('a,.panel').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+// Hide badge on panel hover
+const badge = document.getElementById('badge');
+document.getElementById('wrap').addEventListener('mouseenter',()=>badge.classList.add('hide'));
+document.getElementById('wrap').addEventListener('mouseleave',()=>badge.classList.remove('hide'));
+</script>
+</body>
+</html>
